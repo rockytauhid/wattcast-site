@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: wattcast:local
+    image: wattcast-site:local
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -15,3 +15,12 @@ services:
       - no-new-privileges:true
     ports:
       - "127.0.0.1:8080:8080"
+    networks:
+          proxy-net:
+            aliases:
+              - wattcast-site
+
+networks:
+  proxy-net:
+    external: true
+    name: proxy-net
